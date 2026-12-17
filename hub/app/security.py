@@ -257,7 +257,7 @@ def sso_callback(r: Request, code: str = '', state: str = '', error: str = ''):
         if not u and o['auto_create']:
             created = o['default_role'] if _role_exists(c, o['default_role']) else 'viewer'
             c.execute("INSERT INTO users(username, password_hash, role, language, enabled, created, sso_subject) "
-                      "VALUES(?,?,?,'cs',1,?,?)", (username, SSO_PASSWORD + secrets.token_hex(16), created, time.time(), subject))
+                      "VALUES(?,?,?,'en',1,?,?)", (username, SSO_PASSWORD + secrets.token_hex(16), created, time.time(), subject))
             u = c.execute('SELECT * FROM users WHERE username=?', (username,)).fetchone()
         if u and u['enabled'] and u['sso_subject'] != subject:
             c.execute('UPDATE users SET sso_subject=? WHERE id=?', (subject, u['id']))

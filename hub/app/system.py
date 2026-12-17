@@ -62,7 +62,7 @@ async def setup(r: Request):
     """Create the first administrator. Only possible while no user exists, with the code from the log."""
     d = await _json(r)
     username, password = str(d.get('username', '')).strip(), str(d.get('password', ''))
-    language = d.get('language') if d.get('language') in LANGUAGES else 'cs'
+    language = d.get('language') if d.get('language') in LANGUAGES else 'en'
     with _setup_lock:
         if not setup_required():
             raise HTTPException(409, 'setup_done')

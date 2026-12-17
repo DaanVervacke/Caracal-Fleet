@@ -284,7 +284,7 @@ async def chat(r: Request):
     _asked[u['username']] = recent + [now]
     d = await r.json()
     messages = _question(d)
-    lang = str(d.get('lang') or 'cs')
+    lang = str(d.get('lang') or 'en')
     question = str(d['messages'][-1].get('content') or '')[:MAX_TEXT]
     ids = pick(question, d.get('context'))
     # a provider in the cloud gets the whole guide and the notes that fit

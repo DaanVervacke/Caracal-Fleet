@@ -14,7 +14,7 @@ const S = {
   shotBusy: new Set(),
   token: store.get('caracalToken', ''),
   me: null,
-  lang: store.get('caracalLang', 'cs'),
+  lang: store.get('caracalLang', 'en'),
   theme: store.get('caracalTheme', 'auto'),
   devices: [],
   agentVersion: '',
@@ -334,7 +334,7 @@ async function start() {
   try {
     S.me = await api('/api/me');
   } catch { logout(); return; }
-  if (!store.get('caracalLang')) S.lang = S.me.language || 'cs';
+  if (!store.get('caracalLang')) S.lang = S.me.language || 'en';
   await loadLang(S.lang);
   S.agentVersion = S.me.agent_version;
   if (S.me.must_change_password) {
@@ -2356,7 +2356,7 @@ function userDialog(uid) {
         <button type="button" class="btn sm" data-gen-pw>${icon('refresh')}${t('pwGenerate')}</button></span></label>
       <label class="check must-change" ${u ? 'hidden' : ''}><input type="checkbox" name="must_change" ${u ? '' : 'checked'}><span>${t('pwMustChange')}<br><small class="muted">${t('pwMustChangeHint')}</small></span></label>
       <div class="row2"><label>${t('role')}<select name="role">${roleOptions(u ? u.role : 'viewer', true)}</select></label>
-      <label>${t('language')}<select name="language">${LANG_NAMES.map(([k, n]) => `<option value="${k}" ${(u?.language || 'cs') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+      <label>${t('language')}<select name="language">${LANG_NAMES.map(([k, n]) => `<option value="${k}" ${(u?.language || 'en') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
       ${(S.tenants || []).length && !S.me.tenant_id ? `<label>${t('tenant')}<select name="tenant_id"><option value="">${t('tenantNone')}</option>${S.tenants.map(x => `<option value="${x.id}" ${u && u.tenant_id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><small class="muted">${t('tenantUserHint')}</small></label>` : ''}
       ${scopeFields(u ? u.scope : { all: true })}
       ${groups.length ? `<div><span class="label">${t('userGroupsTab')}</span><div class="check-grid">${groups.map(g => `<label class="check"><input type="checkbox" data-group value="${g.id}" ${u && u.groups.includes(g.id) ? 'checked' : ''}><span>${esc(g.name)}<br><small class="muted">${esc(roleLabel(g.role))}</small></span></label>`).join('')}</div><small class="muted">${t('userGroupsMemberHint')}</small></div>` : ''}

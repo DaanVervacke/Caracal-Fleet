@@ -218,7 +218,7 @@ CREATE TABLE IF NOT EXISTS devices(id TEXT PRIMARY KEY, token_hash TEXT, name TE
 CREATE TABLE IF NOT EXISTS commands(id INTEGER PRIMARY KEY AUTOINCREMENT, device_id TEXT, action TEXT,
   payload_json TEXT DEFAULT '{}', state TEXT, result TEXT, created REAL, updated REAL);
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, password_hash TEXT,
-  role TEXT DEFAULT 'viewer', language TEXT DEFAULT 'cs', enabled INTEGER DEFAULT 1, created REAL);
+  role TEXT DEFAULT 'viewer', language TEXT DEFAULT 'en', enabled INTEGER DEFAULT 1, created REAL);
 CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, action TEXT, target TEXT,
   detail TEXT, created REAL);
 CREATE TABLE IF NOT EXISTS device_groups(name TEXT PRIMARY KEY, description TEXT DEFAULT '', created REAL);
@@ -403,7 +403,7 @@ def _sync_admin(c, config):
         else:
             pw_hash, shown = 'legacy$' + legacy_hash, 'existing legacy administrator password'
         c.execute("INSERT INTO users(username, password_hash, role, language, enabled, created) "
-                  "VALUES('admin', ?, 'admin', 'cs', 1, ?)", (pw_hash, time.time()))
+                  "VALUES('admin', ?, 'admin', 'en', 1, ?)", (pw_hash, time.time()))
         print('INITIAL ADMIN USER: admin', flush=True)
         print('INITIAL ADMIN PASSWORD:', shown, flush=True)
     elif not has_users:
@@ -573,7 +573,7 @@ def public_user(u):
         access = x.get('access') or load_access(c, x)
         named = c.execute('SELECT name FROM roles WHERE key=?', (x['role'],)).fetchone() if x['role'] not in BUILTIN_ROLES else None
     return {'id': x['id'], 'username': x['username'], 'role': x['role'], 'role_name': named['name'] if named else '',
-            'language': x['language'] or 'cs',
+            'language': x['language'] or 'en',
             'permissions': access.permissions(), 'everywhere': access.everywhere_list(), 'scoped': access.scoped(),
             'totp': bool(x.get('totp_secret')), 'sso': str(x.get('password_hash') or '').startswith('sso$'),
             'must_change_password': bool(x.get('must_change_password')), 'prefs': user_prefs(x),

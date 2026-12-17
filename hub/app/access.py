@@ -111,7 +111,7 @@ async def create_user(r: Request):
     u = current_user(r, 'users')
     d = await _json(r)
     username, password = _text(d.get('username'), 64), str(d.get('password', ''))
-    role, language = d.get('role', 'viewer'), d.get('language', 'cs')
+    role, language = d.get('role', 'viewer'), d.get('language', 'en')
     if not USERNAME_RE.fullmatch(username):
         raise HTTPException(400, 'invalid_username')
     if len(password) < 10:
